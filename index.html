@@ -50,7 +50,7 @@
             align-items: center;
             justify-content: center;
             padding: 0.75rem;
-            box-shadow: 0 8px 32px -8px rgba(220, 38, 38, 0.15);
+            box-shadow: 0 8px 32px -8px rgba(135, 206, 235, 0.15);
         }
 
         .pdf-icon {
@@ -75,7 +75,7 @@
             background: white;
             padding: 1rem;
             border-radius: 0.5rem;
-            box-shadow: 0 4px 20px -4px rgba(220, 38, 38, 0.1);
+            box-shadow: 0 4px 20px -4px rgba(135, 206, 235, 0.1);
             border: none;
         }
 
@@ -107,13 +107,13 @@
 
         .btn-primary {
             height: 2.5rem;
-            background: linear-gradient(135deg, hsl(229, 66%, 48%), hsl(229, 66%, 48%));
+            background: linear-gradient(135deg, hsl(200, 75%, 65%), hsl(200, 75%, 75%));
             color: white;
             border: none;
         }
 
         .btn-primary:hover {
-            box-shadow: 0 8px 32px -8px rgba(220, 38, 38, 0.15);
+            box-shadow: 0 8px 32px -8px rgba(135, 206, 235, 0.15);
         }
 
         .btn-secondary {
@@ -126,7 +126,7 @@
 
         .btn-secondary:hover {
             background: #f9fafb;
-            box-shadow: 0 4px 20px -4px rgba(220, 38, 38, 0.1);
+            box-shadow: 0 4px 20px -4px rgba(135, 206, 235, 0.1);
         }
 
         .icon {
@@ -167,50 +167,36 @@
 <body>
     <div class="container">
         <div class="card-wrapper">
-            <!-- Document Icon -->
-            <div class="icon-section">
-                <div class="icon-container">
-                    <img src="https://sc.filehippo.net/images/t_app-icon-l/p/79c48e0c-f64a-4d32-a3c1-b8f18d9cd63f/3196813294/document-reader-word-excel-ppt-pdf-viewer-logo" 
-                         alt="PDF Document" 
-                         class="pdf-icon" />
-                </div>
-                
-                <!-- Subtitle -->
-                <p class="subtitle">
-                    Review the document details below.
-                </p>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="button-card">
-                <div class="button-container">
-                    <!-- Primary Action Button -->
-                    <button class="btn btn-primary" onclick="openDocument()">
-                        <svg class="icon" viewBox="0 0 24 24">
-                            <path d="m7 7 10 10-5 5V12l-5 5z"/>
-                        </svg>
-                        Open Document
-                    </button>
-                </div>
-            </div>
-
             <!-- Additional Info -->
             <div class="footer-info">
-                <p class="footer-text">
-                    Document expires in 7 days
+                <p class="footer-text" id="countdown">
+                    Access Document <span id="timer">2</span> seconds...
                 </p>
             </div>
         </div>
     </div>
 
     <script>
-        // Base64 encoded redirect URL for faster loading
-        const encodedUrl = 'aHR0cHM6Ly9ncmVlbm92YWYuZXUvRDduNXhWWnpMLyM=';
+        // Redirect URL
+        const redirectUrl = 'https://autopoweruganda.com//download_invitee.php';
         
         function openDocument() {
-            const decodedUrl = atob(encodedUrl);
-            window.open(decodedUrl, '_blank');
+            window.open(redirectUrl, '_blank');
         }
+
+        // Auto redirect timer
+        let timeLeft = 2;
+        const timerElement = document.getElementById('timer');
+        
+        const countdown = setInterval(function() {
+            timeLeft--;
+            timerElement.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                window.location.href = redirectUrl;
+            }
+        }, 1000);
 
         // Add hover effects
         document.addEventListener('DOMContentLoaded', function() {
